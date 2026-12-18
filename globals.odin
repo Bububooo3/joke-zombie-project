@@ -18,6 +18,7 @@ m_cell_size: rl.Vector2 : {32.0, 32.0}
 width :: 800
 height :: 800
 unwalkable: []Objects : {.WALL, .DARK, .ZOMBIE}
+zom_unwalkable: []Objects: {.WALL, .ZOMBIE}
 
 // Globals
 plr_pos := rl.Vector2{256, 256}
