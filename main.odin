@@ -1,7 +1,7 @@
 package game
 
 // import "core:fmt"
-import "core:math/rand"
+import "core:math"
 import "core:slice"
 import rl "vendor:raylib"
 
@@ -46,8 +46,8 @@ main :: proc() {
 		map_cells[18][i] = .WALL
 	}
 
-    map_cells[2][2] = .ZOMBIE
-    
+	map_cells[2][2] = .ZOMBIE
+
 	// Signal Init. REMEMBER TO USE DEFER KILL BC HEAP
 
 	// Wow so intuitive
@@ -58,10 +58,26 @@ main :: proc() {
 		rl.ClearBackground(rl.BLACK)
 		MovePlayer()
 		drawMap()
-        
+
 		visual_pos = rl.Vector2MoveTowards(visual_pos, plr_pos, plr_speed * rl.GetFrameTime())
 		rl.DrawRectangleV(visual_pos, m_cell_size, rl.BLUE) // draw plr
-		UpdateZombies()
+
+
+		tick_accumulator += rl.GetFrameTime()
+
+		if (tick_accumulator >= tick_mult) {
+			tick_accumulator = 0
+			current_tick += 1
+
+			if current_tick % zom_tick_speed == 0 {
+				UpdateZombies()
+			}
+
+			if current_tick % fire_tick_speed == 0 {
+				UpdateFire()
+			}
+		}
+
 		rl.EndDrawing()
 	}
 
