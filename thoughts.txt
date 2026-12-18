@@ -1,0 +1,29 @@
+bruh bruh ok a game where its the zombie apocalypse and ur stuck in a grocery store
+
+Simple progressive difficulty
+	- Zombies are green dots
+	- Player is a blue dot
+	
+Particle sim
+	- Zombies attack by moving back -2d and then forward +2d, dealing damage to pixel +1d from og position
+		|___[ Where d is relative direction ]
+	- Fire spreads through flammable objects and dies when it runs out of them (idk simple and typical)
+	- Particles classified by layers which each have their own rules
+		|___[ projectile ]
+		|___[ nature ]
+		|___[ scene ]
+	
+2D top-down.
+	- 20x20 pixel grocery store
+		|___[ white floor ]
+		|___[ brown walls ]
+		|___[  ]
+		|___[ black outside ]
+
+Made w/ Odin
+
+Small Map
+
+Intro where you run into the grocery store
+
+Vine Boom Black Box w/ white letter text transitions
