@@ -93,8 +93,26 @@ main :: proc() {
 
 	// Wow so intuitive
 	rl.InitWindow(width, height, "Live Until You Die")
+	rl.InitAudioDevice()
+	defer rl.CloseAudioDevice()
+
+	bgm := rl.LoadMusicStream("8bit_mtn_king.mp3")
+    rl.SetMusicVolume(bgm, 2)
+	rl.PlayMusicStream(bgm)
+	fire_sfx := rl.LoadSound("fire.mp3")
+    rl.SetSoundVolume(fire_sfx, 0.35)
+	losing_sfx := rl.LoadSound("losing.mp3")
+	power_sfx := rl.LoadSound("power.mp3")
+	win_sfx := rl.LoadSound("win.mp3")
+
+	defer rl.UnloadMusicStream(bgm)
+	defer rl.UnloadSound(fire_sfx)
+	defer rl.UnloadSound(losing_sfx)
+	defer rl.UnloadSound(power_sfx)
+	defer rl.UnloadSound(win_sfx)
 
 	for !rl.WindowShouldClose() {
+		rl.UpdateMusicStream(bgm)
 		if ongoing {
 			rl.BeginDrawing()
 			rl.ClearBackground(rl.BLACK)
@@ -106,6 +124,7 @@ main :: proc() {
 
 			if rl.IsKeyPressed(.SPACE) {
 				PlayerPower(4) // swap walls and floors in radius
+				rl.PlaySound(power_sfx)
 			}
 
 			tick_accumulator += rl.GetFrameTime()
@@ -119,10 +138,13 @@ main :: proc() {
 				}
 
 				if current_tick % fire_tick_speed == 0 {
-					UpdateFire()
+					if UpdateFire() {
+						rl.PlaySound(fire_sfx)
+					}
 				}
 			}
 
+			CheckWinCondition()
 			CheckLoseCondition()
 
 			rl.EndDrawing()
@@ -131,11 +153,21 @@ main :: proc() {
 			rl.ClearBackground({0, 0, 0, 100})
 			rl.DrawText("YOU WIN!", 256, 256, 70, {0, 0, 255, 255})
 			rl.EndDrawing()
+
+			if final_sfx_db == false {
+				rl.PlaySound(win_sfx)
+				final_sfx_db = true
+			}
 		} else {
 			rl.BeginDrawing()
 			rl.ClearBackground({0, 0, 0, 100})
 			rl.DrawText("YOU LOST", 256, 256, 70, {255, 0, 0, 255})
 			rl.EndDrawing()
+
+			if final_sfx_db == false {
+				rl.PlaySound(losing_sfx)
+				final_sfx_db = true
+			}
 		}
 	}
 

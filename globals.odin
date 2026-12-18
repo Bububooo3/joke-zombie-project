@@ -33,3 +33,4 @@ tick_accumulator: f32 = 0
 tick_mult: f32 = .5
 ongoing := true
 you_win := false
+final_sfx_db := false
