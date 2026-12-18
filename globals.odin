@@ -31,4 +31,5 @@ map_cells: [height / cell_size][width / cell_size]Objects = .DARK
 current_tick: int = 0
 tick_accumulator: f32 = 0
 tick_mult: f32 = .5
-slow_active := false
+ongoing := true
+you_win := false

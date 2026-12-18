@@ -44,11 +44,27 @@ drawMap :: proc() {
 }
 
 CheckWinCondition :: proc() {
-    
+	count: int = 0
+	for row in map_cells {
+		for cell in row {
+			if (cell == .DARK) {
+				count += 1
+			}
+		}
+	}
+
+	if (count <= 150) {
+		ongoing = false
+		you_win = true
+	}
 }
 
 CheckLoseCondition :: proc() {
-    // touched by zombie
+	// touched by zombie
+	if (map_cells[int(plr_pos.y / cell_size)][int(plr_pos.x / cell_size)] == .ZOMBIE) {
+		// end game
+		ongoing = false
+	}
 }
 
 // Main
@@ -79,34 +95,48 @@ main :: proc() {
 	rl.InitWindow(width, height, "Live Until You Die")
 
 	for !rl.WindowShouldClose() {
-		rl.BeginDrawing()
-		rl.ClearBackground(rl.BLACK)
-		MovePlayer()
-		drawMap()
+		if ongoing {
+			rl.BeginDrawing()
+			rl.ClearBackground(rl.BLACK)
+			MovePlayer()
+			drawMap()
 
-		visual_pos = rl.Vector2MoveTowards(visual_pos, plr_pos, plr_speed * rl.GetFrameTime())
-		DrawPlayer(plr_pos, m_cell_size) // draw plr
+			visual_pos = rl.Vector2MoveTowards(visual_pos, plr_pos, plr_speed * rl.GetFrameTime())
+			DrawPlayer(plr_pos, m_cell_size) // draw plr
 
-		if rl.IsKeyPressed(.SPACE) {
-			PlayerPower(4) // swap walls and floors in radius
-		}
-
-		tick_accumulator += rl.GetFrameTime()
-
-		if (tick_accumulator >= tick_mult) {
-			tick_accumulator = 0
-			current_tick += 1
-
-			if current_tick % zom_tick_speed == 0 {
-				UpdateZombies()
+			if rl.IsKeyPressed(.SPACE) {
+				PlayerPower(4) // swap walls and floors in radius
 			}
 
-			if current_tick % fire_tick_speed == 0 {
-				UpdateFire()
-			}
-		}
+			tick_accumulator += rl.GetFrameTime()
 
-		rl.EndDrawing()
+			if (tick_accumulator >= tick_mult) {
+				tick_accumulator = 0
+				current_tick += 1
+
+				if current_tick % zom_tick_speed == 0 {
+					UpdateZombies()
+				}
+
+				if current_tick % fire_tick_speed == 0 {
+					UpdateFire()
+				}
+			}
+
+			CheckLoseCondition()
+
+			rl.EndDrawing()
+		} else if you_win == true {
+			rl.BeginDrawing()
+			rl.ClearBackground({0, 0, 0, 100})
+			rl.DrawText("YOU WIN!", 256, 256, 70, {0, 0, 255, 255})
+			rl.EndDrawing()
+		} else {
+			rl.BeginDrawing()
+			rl.ClearBackground({0, 0, 0, 100})
+			rl.DrawText("YOU LOST", 256, 256, 70, {255, 0, 0, 255})
+			rl.EndDrawing()
+		}
 	}
 
 	rl.CloseWindow()
