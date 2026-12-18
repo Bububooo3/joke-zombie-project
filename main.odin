@@ -7,12 +7,29 @@ import rl "vendor:raylib"
 
 // Helpers
 drawMap :: proc() {
+	for i := 0; i < 24; i += 1 {
+		map_cells[i][0] = .DARK
+	}
+	for i := 0; i < 24; i += 1 {
+		map_cells[i][24] = .DARK
+	}
+	for i := 0; i <= 24; i += 1 {
+		map_cells[0][i] = .DARK
+	}
+	for i := 0; i <= 24; i += 1 {
+		map_cells[24][i] = .DARK
+	}
+
 	for row, y in map_cells {
 		for object, x in row {
 			switch object {
 			case .FIRE:
 				rl.DrawRectangleV(cell_size * {f32(x), f32(y)}, m_cell_size * .75, rl.RED)
-				rl.DrawRectangleV(cell_size * {f32(x), f32(y)}, m_cell_size * .25, rl.YELLOW)
+				rl.DrawRectangleV(
+					cell_size * {f32(x), f32(y)} + cell_size / 4,
+					m_cell_size * .25,
+					rl.YELLOW,
+				)
 			case .WALL:
 				rl.DrawRectangleV(cell_size * {f32(x), f32(y)}, m_cell_size, {176, 159, 139, 255})
 			case .DARK:
@@ -24,6 +41,14 @@ drawMap :: proc() {
 			}
 		}
 	}
+}
+
+CheckWinCondition :: proc() {
+    
+}
+
+CheckLoseCondition :: proc() {
+    // touched by zombie
 }
 
 // Main
@@ -60,8 +85,11 @@ main :: proc() {
 		drawMap()
 
 		visual_pos = rl.Vector2MoveTowards(visual_pos, plr_pos, plr_speed * rl.GetFrameTime())
-		rl.DrawRectangleV(visual_pos, m_cell_size, rl.BLUE) // draw plr
+		DrawPlayer(plr_pos, m_cell_size) // draw plr
 
+		if rl.IsKeyPressed(.SPACE) {
+			PlayerPower(4) // swap walls and floors in radius
+		}
 
 		tick_accumulator += rl.GetFrameTime()
 

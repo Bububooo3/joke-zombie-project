@@ -17,8 +17,8 @@ cell_size :: 32
 m_cell_size: rl.Vector2 : {32.0, 32.0}
 width :: 800
 height :: 800
-unwalkable: []Objects : {.WALL, .DARK, .ZOMBIE}
-zom_unwalkable: []Objects : {.WALL, .ZOMBIE}
+unwalkable: []Objects : {.WALL, .DARK, .ZOMBIE, .FIRE}
+zom_unwalkable: []Objects : {.WALL, .ZOMBIE, .FIRE}
 zom_tick_speed: int : 1
 fire_tick_speed: int : 2
 
@@ -31,3 +31,4 @@ map_cells: [height / cell_size][width / cell_size]Objects = .DARK
 current_tick: int = 0
 tick_accumulator: f32 = 0
 tick_mult: f32 = .5
+slow_active := false

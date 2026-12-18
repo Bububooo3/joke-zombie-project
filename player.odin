@@ -56,3 +56,54 @@ MovePlayer :: proc() {
 		}
 	}
 }
+
+// AI generated burger sprite
+DrawPlayer :: proc(pos: rl.Vector2, size: rl.Vector2) {
+	bun_color := rl.Color{218, 155, 76, 255} // Warm golden-brown bun
+	lettuce_col := rl.Color{76, 187, 23, 255} // Crisp green lettuce
+	patty_color := rl.Color{92, 46, 22, 255} // Dark brown meat patty
+
+	// Top Bun (top 30% of cell, slightly inset horizontally)
+	rl.DrawRectangleV(
+		{pos.x + size.x * 0.08, pos.y + size.y * 0.05},
+		{size.x * 0.84, size.y * 0.28},
+		bun_color,
+	)
+
+	// Lettuce (thin wavy/wide strip at 33% height)
+	rl.DrawRectangleV({pos.x, pos.y + size.y * 0.33}, {size.x, size.y * 0.14}, lettuce_col)
+
+	// Meat Patty (thick middle layer at 47% height)
+	rl.DrawRectangleV(
+		{pos.x + size.x * 0.04, pos.y + size.y * 0.47},
+		{size.x * 0.92, size.y * 0.28},
+		patty_color,
+	)
+
+	// Bottom Bun (bottom 20% of cell)
+	rl.DrawRectangleV(
+		{pos.x + size.x * 0.08, pos.y + size.y * 0.75},
+		{size.x * 0.84, size.y * 0.20},
+		bun_color,
+	)
+}
+
+PlayerPower :: proc(n: int) {
+	p := GetPlayerCoordinateCell()
+	px, py := int(p.x), int(p.y)
+
+	for row, y in map_cells {
+		for cell, x in row {
+			dx, dy := x - px, y - py
+			in_radius := dx * dx + dy * dy <= n * n
+
+			if in_radius && cell == .DARK || cell == .WALL {
+				map_cells[y][x] = .FLOOR
+			} else if !in_radius && cell == .FLOOR {
+				map_cells[y][x] = .WALL
+			}
+
+			map_cells[2][2] = .ZOMBIE // tradeoff
+		}
+	}
+}
