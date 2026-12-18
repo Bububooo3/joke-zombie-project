@@ -18,7 +18,7 @@ You have a power up your sleeve: you can create a radius of floor around you whi
 
 Here is a video demo:
 
-https://github.com/user-attachments/assets/6566a72f-1376-4f65-93de-1bf2a8ba6bae
+https://github.com/user-attachments/assets/5ed46171-841a-4efd-9608-f0709c0e78e6
 
 
 > Created over ~6 hours for this prompt: *"bruh bruh ok a game where its the zombie apocalypse and ur stuck in a grocery store"*
