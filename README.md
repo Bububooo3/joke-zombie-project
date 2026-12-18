@@ -8,6 +8,7 @@ The game goes like this:
 - The white cells are floor. They are the only walkable surface for the player.
 - The black cells are the dark.
 - The green cells are the zombies. They want to eat you.
+- Zombies leave fire in their wake
 
 If you touch a zombie, you lose.
 
@@ -17,4 +18,4 @@ You have a power up your sleeve: you can create a radius of floor around you whi
 
 Here is a video demo:
 
-https://github.com/user-attachments/assets/71dfa67a-9d5a-4888-91b8-2b3387322324
+https://github.com/user-attachments/assets/6566a72f-1376-4f65-93de-1bf2a8ba6bae
